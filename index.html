@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PixiJS + GSAP Animation</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #0a0a0a;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PixiJS and GSAP (CDN links) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.4.2/pixi.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script>
+      // Create Pixi Application
+      const app = new PIXI.Application({
+        width: window.innerWidth,
+        height: window.innerHeight,
+        backgroundColor: 0x0a0a0a,
+      });
+      document.body.appendChild(app.view);
+
+      // Create a circle
+      const circle = new PIXI.Graphics();
+      circle.beginFill(0x00ffcc);
+      circle.drawCircle(0, 0, 50);
+      circle.endFill();
+
+      // Position it in the center
+      circle.x = app.screen.width / 2;
+      circle.y = app.screen.height / 2;
+
+      // Add to stage
+      app.stage.addChild(circle);
+
+      // Add glow effect
+      const blur = new PIXI.BlurFilter();
+      blur.blur = 20;
+      circle.filters = [blur];
+
+      // Animate with GSAP
+      gsap.to(circle, {
+        duration: 1.5,
+        y: app.screen.height - 80,
+        ease: "bounce.out",
+        yoyo: true,
+        repeat: -1,
+      });
+
+      gsap.to(circle.scale, {
+        duration: 1,
+        x: 1.3,
+        y: 1.3,
+        yoyo: true,
+        repeat: -1,
+        ease: "power1.inOut",
+      });
+
+      gsap.to(circle, {
+        duration: 2,
+        alpha: 0.5,
+        yoyo: true,
+        repeat: -1,
+        ease: "sine.inOut",
+      });
+
+      // Handle window resizing
+      window.addEventListener("resize", () => {
+        app.renderer.resize(window.innerWidth, window.innerHeight);
+        circle.x = app.screen.width / 2;
+        circle.y = app.screen.height / 2;
+      });
+    </script>
+  </body>
+</html>
